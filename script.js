@@ -18,7 +18,7 @@ function nextImage() {
 	});
 }
 
-window.onload = function() {
+window.onload = () => {
 	if (document.getElementById("projectImages")) {
 		document.getElementById("projectImages").scrollLeft = 0;
 	}
