@@ -1,3 +1,14 @@
+"use strict";
+
+function resetImageScrollPosition() {
+	const container = document.getElementById("projectImages");
+
+	window.requestAnimationFrame(() => {
+		container.scrollLeft = 1;
+		container.scrollLeft = 0;
+	});
+}
+
 function previousImage() {
 	const container = document.getElementById("projectImages");
 
@@ -18,8 +29,4 @@ function nextImage() {
 	});
 }
 
-window.onload = () => {
-	if (document.getElementById("projectImages")) {
-		document.getElementById("projectImages").scrollLeft = 0;
-	}
-};
+window.addEventListener("load", () => document.getElementById("projectImages") && resetImageScrollPosition());
