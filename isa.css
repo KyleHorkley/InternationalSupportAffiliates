@@ -42,7 +42,7 @@ header {
 	max-width: 1400px;
 }
 
-@media (max-width: 925px) {
+@media (max-width: 1176px) {
 	.header {
 		padding-left: 48px !important;
 		padding-right: 48px !important;
@@ -896,13 +896,13 @@ form .wpcf7-response-output {
 	display: none;
 }
 
-@media (max-width: 750px) {
+@media (max-width: 800px) {
 	.copyright br {
 		display: initial;
 	}
 }
 
-@media (max-width: 925px) {
+@media (max-width: 1176px) {
 	.wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
 		display: none;
 	}
