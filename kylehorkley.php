@@ -1,14 +1,5 @@
 <?php
 
-/* BEGIN KYLEHORKLEY */
-
-/*function child_theme_enqueue_styles() {
-	wp_enqueue_style("parent-style", get_template_directory_uri() . "/style.css");
-	wp_enqueue_style("child-style", get_stylesheet_directory_uri() . "/style.css", array("parent-style"));
-}
-
-add_action("wp_enqueue_scripts", "child_theme_enqueue_styles");*/
-
 function paypal_iframe() {
 	$paypal_id = get_post_meta(get_the_ID(), "PayPal Campaign ID", true);
 
@@ -86,5 +77,3 @@ add_shortcode("page_title", "page_title");
 add_shortcode("projects", "projects");
 add_shortcode("project_description", "project_description");
 add_shortcode("project_images", "project_images");
-
-/* END KYLEHORKLEY */
