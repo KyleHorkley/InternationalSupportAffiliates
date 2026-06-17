@@ -434,7 +434,7 @@ header {
 .hero-section-cards {
 	align-items: center;
 	container-type: normal !important;
-	grid-template-columns: repeat(auto-fill, minmax(min(400px, 100%), 550px)) !important;
+	grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 550px)) !important;
 	justify-content: center;
 	max-width: 1400px;
 	width: 100%;
