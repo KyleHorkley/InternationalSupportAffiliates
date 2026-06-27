@@ -14,7 +14,7 @@ function previousImage() {
 
 	container.scroll({
 		top: 0,
-		left: container.scrollLeft > 0 ? container.scrollLeft - container.clientWidth : container.scrollWidth - container.clientWidth,
+		left: (container.scrollLeft > 0 ? container.scrollLeft : container.scrollWidth) - container.clientWidth,
 		behavior: "smooth"
 	});
 }

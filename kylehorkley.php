@@ -3,7 +3,7 @@
 function paypal_iframe() {
 	$paypal_id = get_post_meta(get_the_ID(), "PayPal Campaign ID", true);
 
-	return $paypal_id ? "<iframe src=\"https://www.paypal.com/giving/campaigns?campaign_id=$paypal_id\" title=\"PayPal donate campaign card\" frameborder=\"0\" scrolling=\"no\"></iframe>" : "<p>Incorrect campaign ID</p>";
+	return $paypal_id ? "<iframe src=\"https://www.paypal.com/giving/campaigns?campaign_id=$paypal_id\" title=\"PayPal donate campaign card\"></iframe>" : "<p>Incorrect campaign ID</p>";
 }
 
 function home_button() {
