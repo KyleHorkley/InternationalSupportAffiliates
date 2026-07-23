@@ -616,6 +616,7 @@ header {
 }
 
 .project-donation iframe {
+	border: 0;
 	height: 479px;
 	margin: 0;
 	max-width: 400px;
@@ -744,6 +745,7 @@ header {
 .scroll-button {
 	align-items: center;
 	background-color: rgb(50 50 50);
+	border: 0;
 	border-radius: 999px;
 	color: rgb(255 255 255);
 	cursor: pointer;
@@ -752,6 +754,7 @@ header {
 	justify-content: center;
 	margin: 0;
 	opacity: 100%;
+	transform: translate3d(0, 0, 0);
 	width: 40px;
 	transition: opacity 0.35s ease;
 }
