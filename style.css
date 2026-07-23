@@ -4,24 +4,15 @@
 }
 
 * {
-	-moz-appearance: none;
-	-webkit-appearance: none;
 	appearance: none;
 	outline: 0;
 }
 
-html,
 body {
+	overflow-x: hidden;
 	-webkit-tap-highlight-color: transparent;
-	tap-highlight-color: transparent;
 	-webkit-user-select: none;
 	user-select: none;
-}
-
-body {
-	margin: 0 auto;
-	max-width: 100%;
-	overflow-x: hidden;
 }
 
 .wp-block-column {
@@ -30,7 +21,7 @@ body {
 
 header {
 	background-color: rgb(255 255 255 / 97%);
-	border-bottom: 1px solid #e1e1e1;
+	border-bottom: 1px solid rgb(225 225 225);
 	position: sticky;
 		top: 0; left: 0;
 	z-index: 99;
@@ -87,7 +78,7 @@ header {
 
 .header-links a::after {
 	content: "";
-	background-color: #323232;
+	background-color: rgb(50 50 50);
 	border-radius: 999px;
 	height: 3px;
 	margin: 0 auto;
@@ -127,7 +118,7 @@ header {
 
 .navigation .wp-block-navigation__submenu-container {
 	background-color: rgb(255 255 255 / 97%) !important;
-	border: 1px solid #e1e1e1;
+	border: 1px solid rgb(225 225 225);
 	border-radius: 8px;
 	padding-bottom: 12px;
 	padding-top: 8px;
@@ -146,9 +137,9 @@ header {
 
 .wp-element-button {
 	align-items: center;
-	background-color: #323232;
+	background-color: rgb(50 50 50);
 	border-radius: 8px;
-	color: #fff;
+	color: rgb(255 255 255);
 	display: inline-flex;
 	font-size: 17px;
 	font-weight: 400;
@@ -458,7 +449,7 @@ header {
 
 .hero-section-card {
 	background-color: rgb(255 255 255 / 97%);
-	border: 1px solid #e1e1e1;
+	border: 1px solid rgb(225 225 225);
 	border-radius: 8px;
 	font-size: 17px !important;
 	position: relative;
@@ -466,9 +457,9 @@ header {
 
 .hero-section-card::after {
 	align-items: center;
-	background-color: #323232;
+	background-color: rgb(50 50 50);
 	border-radius: 999px;
-	color: #fff;
+	color: rgb(255 255 255);
 	display: flex;
 	font-size: 17px;
 	font-weight: 400;
@@ -573,7 +564,7 @@ header {
 	background-size: cover;
 	border-radius: 8px;
 	box-sizing: border-box;
-	color: #fff;
+	color: rgb(255 255 255);
 	display: flex;
 	font-size: 32px;
 	font-weight: 400;
@@ -651,7 +642,7 @@ header {
 .project-description {
 	align-items: flex-start !important;
 	box-sizing: border-box;
-	color: #323232;
+	color: rgb(50 50 50);
 	display: flex !important;
 	flex-direction: column !important;
 	font-size: 17px;
@@ -659,9 +650,10 @@ header {
 	justify-content: flex-start !important;
 	line-height: 1.7;
 	max-width: 600px;
-	width: 100%;
+	-moz-user-select: text;
 	-webkit-user-select: text;
 	user-select: text;
+	width: 100%;
 }
 
 @media (max-width: 1100px) {
@@ -696,8 +688,8 @@ header {
 
 .project-images {
 	align-items: stretch;
-	background-color: #e1e1e1;
-	border: 1px solid #e1e1e1;
+	background-color: rgb(225 225 225);
+	border: 1px solid rgb(225 225 225);
 	border-radius: 8px;
 	box-sizing: border-box;
 	display: flex;
@@ -744,16 +736,16 @@ header {
 }
 
 .project-images p {
-	color: #323232;
+	color: rgb(50 50 50);
 	font-size: 17px !important;
 	line-height: 1;
 }
 
 .scroll-button {
 	align-items: center;
-	background-color: #323232;
+	background-color: rgb(50 50 50);
 	border-radius: 999px;
-	color: #fff;
+	color: rgb(255 255 255);
 	cursor: pointer;
 	display: inline-flex;
 	height: 40px;
@@ -838,11 +830,11 @@ form > p br {
 .textbox,
 .messagebox {
 	border: 2px solid;
-	border-color: #afafaf;
+	border-color: rgb(175 175 175);
 	border-radius: 8px;
 	box-sizing: border-box;
-	color: #323232;
-	font: 400 16px "Outfit", sans-serif;
+	color: rgb(50 50 50);
+	font: 400 16px "Outfit", system-ui, sans-serif;
 	margin: 0;
 	padding: 16px;
 	width: 100%;
@@ -851,7 +843,7 @@ form > p br {
 
 .textbox:focus,
 .messagebox:focus {
-	border-color: #323232;
+	border-color: rgb(50 50 50);
 }
 
 .messagebox {
@@ -860,13 +852,13 @@ form > p br {
 }
 
 .submit {
-	background-color: #323232;
+	background-color: rgb(50 50 50);
 	border: 0;
 	border-radius: 8px;
-	color: #fff;
+	color: rgb(255 255 255);
 	cursor: pointer;
 	display: inline-block;
-	font: 700 16px/1 "Outfit", sans-serif;
+	font: 700 16px/1 "Outfit", system-ui, sans-serif;
 	margin: 0 auto;
 	opacity: 100%;
 	padding: 16px 24px;
@@ -889,7 +881,7 @@ form .wpcf7-response-output {
 }
 
 .donate-button a:hover {
-	background-color: #ffd970 !important;
+	background-color: rgb(255 217 112) !important;
 	opacity: 100% !important;
 }
 
