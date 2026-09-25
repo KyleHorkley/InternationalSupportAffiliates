@@ -26,14 +26,9 @@
 		});
 
 		const containerMetrics = {
-			clientWidth: container.clientWidth,
-			scrollWidth: container.scrollWidth
+			scrollWidth: container.scrollWidth,
+			clientWidth: container.clientWidth
 		};
-
-		function updateContainerMetrics() {
-			containerMetrics.clientWidth = container.clientWidth;
-			containerMetrics.scrollWidth = container.scrollWidth;
-		}
 
 		addAction(document.getElementById("slideshowButtonPrevious"), () => {
 			const containerScrollLeft = container.scrollLeft;
@@ -55,8 +50,11 @@
 			});
 		});
 
-		window.addEventListener("resize", updateContainerMetrics, { passive: true });
+		window.addEventListener("resize", () => {
+			containerMetrics.scrollWidth = container.scrollWidth;
+			containerMetrics.clientWidth = container.clientWidth;
+		}, { passive: true });
 	}
 
-	window.addEventListener("load", () => container && initializeSlideshow(), { once: true });
+	container && window.addEventListener("load", initializeSlideshow, { once: true });
 })();
