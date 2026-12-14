@@ -25,35 +25,40 @@
 			container.scrollLeft = 0;
 		});
 
-		const containerMetrics = {
-			scrollWidth: container.scrollWidth,
-			clientWidth: container.clientWidth
-		};
+		const slideshowButtonPrevious = document.getElementById("slideshowButtonPrevious");
+		const slideshowButtonNext = document.getElementById("slideshowButtonNext");
 
-		addAction(document.getElementById("slideshowButtonPrevious"), () => {
-			const containerScrollLeft = container.scrollLeft;
+		if (slideshowButtonPrevious && slideshowButtonNext) {
+			const containerMetrics = {
+				scrollWidth: container.scrollWidth,
+				clientWidth: container.clientWidth
+			};
 
-			container.scroll({
-				top: 0,
-				left: (containerScrollLeft > 0 ? containerScrollLeft : containerMetrics.scrollWidth) - containerMetrics.clientWidth,
-				behavior: "smooth"
+			addAction(slideshowButtonPrevious, () => {
+				const containerScrollLeft = container.scrollLeft;
+
+				container.scroll({
+					top: 0,
+					left: (containerScrollLeft > 0 ? containerScrollLeft : containerMetrics.scrollWidth) - containerMetrics.clientWidth,
+					behavior: "smooth"
+				});
 			});
-		});
 
-		addAction(document.getElementById("slideshowButtonNext"), () => {
-			const containerScrollLeft = container.scrollLeft;
+			addAction(slideshowButtonNext, () => {
+				const containerScrollLeft = container.scrollLeft;
 
-			container.scroll({
-				top: 0,
-				left: containerScrollLeft < containerMetrics.scrollWidth - containerMetrics.clientWidth ? containerScrollLeft + containerMetrics.clientWidth : 0,
-				behavior: "smooth"
+				container.scroll({
+					top: 0,
+					left: containerScrollLeft < containerMetrics.scrollWidth - containerMetrics.clientWidth ? containerScrollLeft + containerMetrics.clientWidth : 0,
+					behavior: "smooth"
+				});
 			});
-		});
 
-		window.addEventListener("resize", () => {
-			containerMetrics.scrollWidth = container.scrollWidth;
-			containerMetrics.clientWidth = container.clientWidth;
-		}, { passive: true });
+			window.addEventListener("resize", () => {
+				containerMetrics.scrollWidth = container.scrollWidth;
+				containerMetrics.clientWidth = container.clientWidth;
+			}, { passive: true });
+		}
 	}
 
 	container && window.addEventListener("load", initializeSlideshow, { once: true });

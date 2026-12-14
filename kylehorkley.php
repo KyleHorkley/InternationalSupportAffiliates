@@ -8,9 +8,9 @@ function paypal_iframe() {
 
 function home_button() {
 	$button_url = get_post_meta(get_the_ID(), "Home Page Button URL", true);
-	$button_url = $button_url ? $button_url : "/projects/";
+	$button_url = $button_url ?: "/projects/";
 
-	return "<div class=\"has-icon wp-block-button\"><a href=\"$button_url\" class=\"wp-block-button__link wp-element-button\"><svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2A10,10 0 0,1 22,12M6,13H14L10.5,16.5L11.92,17.92L17.84,12L11.92,6.08L10.5,7.5L14,11H6V13Z\"/></svg>Learn more...</a></div>";
+	return "<div class=\"has-icon wp-block-button\"><a href=\"$button_url\" class=\"wp-block-button__link wp-element-button\"><svg viewBox=\"0 0 24 24\"><path fill=\"currentcolor\" d=\"M22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2A10,10 0 0,1 22,12M6,13H14L10.5,16.5L11.92,17.92L17.84,12L11.92,6.08L10.5,7.5L14,11H6V13Z\"/></svg>Learn more...</a></div>";
 }
 
 function page_title() {
@@ -23,11 +23,11 @@ function projects() {
 	$projects = get_pages(array("child_of" => get_the_ID(), "sort_column" => "menu_order"));
 	$html = "<div class=\"projects\">";
 
-	foreach($projects as $project) {
-		$page_URL = get_page_link($project->ID);
+	foreach ($projects as $project) {
+		$page_url = get_page_link($project->ID);
 		$page_title = $project->post_title;
 		$page_background = get_post_meta($project->ID, "Project Image", true);
-		$html .= "<a href=\"$page_URL\" class=\"project\" style=\"--project-background: url('$page_background');\">$page_title</a>";
+		$html .= "<a href=\"$page_url\" class=\"project\" style=\"--project-background: url('$page_background');\">$page_title</a>";
 	}
 
 	$html .= "</div>";
@@ -39,7 +39,7 @@ function project_description() {
 	$description = get_the_content();
 	$description = apply_filters("the_content", $description);
 
-	return $description ? $description : "No description";
+	return $description ?: "No description";
 }
 
 function project_images() {
@@ -47,13 +47,13 @@ function project_images() {
 	$html = "";
 
 	if ($images && count($images) > 1) {
-		$html .= "<button id=\"slideshowButtonPrevious\" class=\"scroll-button previous\"><svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M20,10V14H11L14.5,17.5L12.08,19.92L4.16,12L12.08,4.08L14.5,6.5L11,10H20Z\"/></svg></button>";
+		$html .= "<button id=\"slideshowButtonPrevious\" class=\"scroll-button previous\"><svg viewBox=\"0 0 24 24\"><path fill=\"currentcolor\" d=\"M20,10V14H11L14.5,17.5L12.08,19.92L4.16,12L12.08,4.08L14.5,6.5L11,10H20Z\"/></svg></button>";
 	}
 
 	$html .= "<div id=\"projectImages\" class=\"project-images\">";
 
 	if ($images) {
-		foreach($images as $image) {
+		foreach ($images as $image) {
 			$html .= "<img src=\"$image\" alt=\"\" draggable=\"false\" class=\"project-image\"/>";
 		}
 	}
@@ -65,7 +65,7 @@ function project_images() {
 	$html .= "</div>";
 
 	if ($images && count($images) > 1) {
-		$html .= "<button id=\"slideshowButtonNext\" class=\"scroll-button next\"><svg viewBox=\"0 0 24 24\"><path fill=\"currentColor\" d=\"M4,10V14H13L9.5,17.5L11.92,19.92L19.84,12L11.92,4.08L9.5,6.5L13,10H4Z\"/></svg></button>";
+		$html .= "<button id=\"slideshowButtonNext\" class=\"scroll-button next\"><svg viewBox=\"0 0 24 24\"><path fill=\"currentcolor\" d=\"M4,10V14H13L9.5,17.5L11.92,19.92L19.84,12L11.92,4.08L9.5,6.5L13,10H4Z\"/></svg></button>";
 	}
 
 	return $html;
